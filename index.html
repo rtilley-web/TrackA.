@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TrackA. – Training & Health</title>
+  <meta name="description" content="Plan your week, log workouts, track calories and stay accountable.">
+  <meta name="theme-color" content="#172030">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TrackA.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="sidebar-toggle" data-action="toggle-sidebar" aria-label="Open menu" title="Menu" data-icon="menu"></button>
+    <div class="brand">
+      <span class="brand-name" aria-label="TrackA."><span class="w-track">Track</span><span class="w-a">A</span><span class="w-dot">.</span></span>
+    </div>
+    <button class="sidebar-toggle community-toggle" data-c-action="toggle" aria-label="Open team community" title="Team" data-icon="users"></button>
+  </header>
+  <div class="edge-hint" aria-hidden="true"></div>
+  <div class="edge-hint edge-hint-right" aria-hidden="true"></div>
+  <aside class="community" id="community" aria-label="Team community">
+    <button class="modal-close c-close" data-c-action="close" aria-label="Close team panel" data-icon="close"></button>
+    <div id="community-body"></div>
+  </aside>
+  <div class="community-backdrop" data-c-action="close"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="tabbar" aria-label="Main">
+      <button data-action="nav" data-view="dashboard" class="tab" title="Dashboard"><span class="tab-ico" data-icon="grid"></span><span class="tab-label">Dashboard</span></button>
+      <button data-action="nav" data-view="week" class="tab" title="Week"><span class="tab-ico" data-icon="calendar"></span><span class="tab-label">Week</span></button>
+      <button data-action="nav" data-view="history" class="tab" title="History"><span class="tab-ico" data-icon="chart"></span><span class="tab-label">History</span></button>
+      <button data-action="nav" data-view="calories" class="tab" title="Calories"><span class="tab-ico" data-icon="flame"></span><span class="tab-label">Calories</span></button>
+      <button data-action="nav" data-view="exercises" class="tab" title="Exercises"><span class="tab-ico" data-icon="dumbbell"></span><span class="tab-label">Exercises</span></button>
+      <button data-action="nav" data-view="programs" class="tab" title="Programs"><span class="tab-ico" data-icon="layers"></span><span class="tab-label">Programs</span></button>
+      <button data-action="nav" data-view="settings" class="tab" title="Reminders"><span class="tab-ico" data-icon="bell"></span><span class="tab-label">Reminders</span></button>
+    </nav>
+    <button id="install-btn" class="tab install-tab" data-action="install" title="Install app" hidden><span class="tab-ico" data-icon="download"></span><span class="tab-label">Install app</span></button>
+  </aside>
+  <div class="sidebar-backdrop" data-action="toggle-sidebar"></div>
+
+  <main id="view" class="container" aria-live="polite"></main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <button class="modal-close" data-action="close-modal" aria-label="Close" data-icon="close"></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/foods.js"></script>
+  <script src="js/programs.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
